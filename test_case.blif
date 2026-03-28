@@ -1,0 +1,44 @@
+# Test case circuit that shows ILP (exact) is better than heuristic
+# This circuit has 13 operations
+
+# To show the difference of performace between -h/-e modes, 
+# please assign a strict resource constraint like : 1 1 2 (Recommended)
+# This setting would yield the result:
+# -h: 10 latency
+# -e: 9 latency
+
+.model test_case
+.inputs a b c d e f
+.outputs out1 out2
+.names a b g1
+11 1
+.names g1 c g2
+11 1
+.names d e g3
+11 1
+.names g3 f g4
+11 1
+.names g2 g4 g5
+-1 1
+1- 1
+.names a c g6
+11 1
+.names b d g7
+11 1
+.names e f g8
+11 1
+.names g6 g7 g9
+-1 1
+1- 1
+.names g9 g8 g10
+-1 1
+1- 1
+.names g2 g11
+0 1
+.names g5 g10 out1
+-1 1
+1- 1
+.names g11 g4 out2
+-1 1
+1- 1
+.end
