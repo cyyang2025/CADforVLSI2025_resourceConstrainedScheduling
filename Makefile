@@ -15,7 +15,7 @@ LDFLAGS += -L$(GUROBI_LIBDIR) -lgurobi_c++ -lgurobi130
 TARGET = mlrcs
 
 # Source files
-SOURCES = M11415069.cpp blif_parser.cpp list_scheduler.cpp ilp_scheduler.cpp
+SOURCES = main.cpp blif_parser.cpp list_scheduler.cpp ilp_scheduler.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 HEADERS = blif_parser.h list_scheduler.h ilp_scheduler.h
 
